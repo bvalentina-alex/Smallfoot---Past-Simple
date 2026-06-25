@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smallfoot Quest - Past Simple Game</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(120deg, #e3f2fd, #fff8e1);
+}
+
+header {
+  background: #1a237e;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-around;
+  background: #283593;
+  color: white;
+  padding: 10px;
+  font-size: 18px;
+}
+
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #3949ab;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a237e;
+}
+
+.character {
+  font-weight: bold;
+  color: #6a1b9a;
+}
+
+.quiz-btn {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Smallfoot Quest: Past Simple Adventure</h1>
+<p>Help Migo save the truth of the mountain!</p>
+</header>
+
+<div id="hud">
+<div>⭐ Score: <span id="score">0</span></div>
+<div>🎮 Level: B1</div>
+<button onclick="speak('Welcome to Smallfoot Quest! Answer correctly to earn points!')">🔊 Listen Intro</button>
+</div>
+
+<section>
+
+<!-- INTRO -->
+<div class="card">
+<p><span class="character">Migo:</span> “Hello! I <b>was</b> alone in the snow… but now I need your help!”</p>
+<button onclick="speak('Hello! I was alone in the snow, but now I need your help!')">🔊 Migo speaks</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="card">
+<p><span class="character">Meechee:</span> “Were the humans real or fake?”</p>
+<p>Choose correct answer:</p>
+
+<button class="quiz-btn" onclick="check(true, this, 'Yes! They were real!')">They were real</button>
+<button class="quiz-btn" onclick="check(false, this, 'Try again!')">They was real</button>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="card">
+<p><span class="character">Stonekeeper:</span> “What <b>was</b> Migo doing in the mountain?”</p>
+
+<button class="quiz-btn" onclick="check(true, this, 'Correct! He went to the mountain!')">He went to the mountain</button>
+<button class="quiz-btn" onclick="check(false, this, 'No! Check Past Simple')">He go to mountain</button>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="card">
+<p><span class="character">Percy:</span> “I ___ scared when I saw the yeti!”</p>
+
+<button class="quiz-btn" onclick="check(true, this, 'Correct: was scared!')">was</button>
+<button class="quiz-btn" onclick="check(false, this, 'Wrong form!')">were</button>
+</div>
+
+<!-- STORY -->
+<div class="card">
+<p><span class="character">Migo:</span> “Yesterday I ___ (see) something strange…”</p>
+
+<button onclick="check(true,this,'Correct: saw!')">saw</button>
+<button onclick="check(false,this,'Nope')">see</button>
+</div>
+
+<!-- FINAL BOSS -->
+<div class="card">
+<p><span class="character">Final Challenge:</span> “They ___ friends in the end.”</p>
+
+<button class="quiz-btn" onclick="check(true,this,'Yes! were friends!')">were</button>
+<button class="quiz-btn" onclick="check(false,this,'Think again')">was</button>
+<button class="quiz-btn" onclick="check(false,this,'Incorrect')">is</button>
+</div>
+
+</section>
+
+<script>
+let score = 0;
+
+function updateScore(){
+  document.getElementById("score").innerText = score;
+}
+
+function check(correct, btn, message){
+  if(correct){
+    score += 10;
+    speak(message);
+    btn.style.background = "green";
+  } else {
+    score -= 3;
+    speak(message);
+    btn.style.background = "red";
+  }
+  updateScore();
+}
+
+function speak(text){
+  let utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = 0.95;
+  speechSynthesis.speak(utter);
+}
+</script>
+
+</body>
+</html>
+
